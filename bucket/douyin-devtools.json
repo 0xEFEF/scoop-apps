@@ -1,12 +1,12 @@
 {
-    "version": "4.5.5",
+    "version": "4.5.7",
     "homepage": "https://developer.open-douyin.com",
     "description": "Douyin Devtools",
     "license": "Freeware",
     "architecture": {
         "64bit": {
-            "url": "https://sf1-cdn-tos.douyinstatic.com/obj/microapp/frontend/ide/package/obj/developer/ide/433599866/win32/%E6%8A%96%E9%9F%B3%E5%BC%80%E5%8F%91%E8%80%85%E5%B7%A5%E5%85%B7-4.5.5.exe#/dl.7z",
-            "hash": "9e0507c8c750bc254a05731e8e1bffd55093b2c4ab9b8e4477bdb212aff673bd"
+            "url": "https://sf1-cdn-tos.douyinstatic.com/obj/microapp/frontend/ide/package/obj/developer/ide/531320067/win32/%E6%8A%96%E9%9F%B3%E5%BC%80%E5%8F%91%E8%80%85%E5%B7%A5%E5%85%B7-4.5.7.exe#/dl.7z",
+            "hash": "df88acfe15ab4155f662b37b5240f2e35ec6aaf6c548b507fbd45518610fe25b"
         }
     },
     "pre_install": [
