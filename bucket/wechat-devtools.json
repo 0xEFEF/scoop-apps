@@ -20,8 +20,8 @@
         ]
     ],
     "checkver": {
-        "url": "https://developers.weixin.qq.com/miniprogram/dev/devtools/stable.html",
-        "regex": "wechat_devtools_([\\d.]+)_win32_x64\\.exe"
+        "url": "https://devtools.wxqcloud.qq.com.cn/WechatWebDev/nightly/versions/history_stable.json",
+        "regex": "\"version\"\\s*:\\s*\"([\\d.]+)\""
     },
     "autoupdate": {
         "architecture": {
