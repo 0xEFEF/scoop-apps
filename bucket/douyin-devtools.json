@@ -22,7 +22,7 @@
     ],
     "checkver": {
         "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/develop/dev-tools/developer-instrument/download/developer-instrument-update-and-download",
-        "regex": "ide/(?<bucket>[\\d]+)/win32/抖音开发者工具-(?<version>[\\d.]+)\\.exe"
+        "regex": "ide/(?<bucket>\\d+)/win32/[^/\"\\s]*-(?<version>\\d+\\.\\d+\\.\\d+)\\.exe"
     },
     "autoupdate": {
         "architecture": {

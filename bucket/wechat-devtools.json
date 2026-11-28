@@ -21,13 +21,12 @@
     ],
     "checkver": {
         "url": "https://developers.weixin.qq.com/miniprogram/dev/devtools/stable.html",
-        "regex": "(\\d+)-(\\d+)-(\\d+)-Windows-64",
-        "replace": "${1}.${2}.${3}"
+        "regex": "wechat_devtools_([\\d.]+)_win32_x64\\.exe"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://dldir1.qq.com/WechatWebDev/release/be1ec64cf6184b0fa64091919793f068/wechat_devtools_$version_win32_x64.exe#/dl.7z"
+                "url": "https://devtools.wxqcloud.qq.com.cn/WechatWebDev/release/be1ec64cf6184b0fa64091919793f068/wechat_devtools_$version_win32_x64.exe#/dl.7z"
             }
         }
     }
