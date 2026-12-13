@@ -9,14 +9,10 @@
     "architecture": {
         "64bit": {
             "url": "https://www.charlesproxy.com/assets/release/5.2.3/charles-proxy-5.2.3-win-x86_64.appx#/dl.7z",
-            "hash": "89ed75b878c5d5da3229bf50995e10c4ce93435c60f9cdc9f87167fc6a2a399d"
+            "hash": "89ed75b878c5d5da3229bf50995e10c4ce93435c60f9cdc9f87167fc6a2a399d",
+            "extract_dir": "VFS\\ProgramFilesX64\\Charles"
         }
     },
-    "pre_install": [
-        "Get-ChildItem \"$dir\" -Exclude 'VFS' | Remove-Item -Recurse -Force",
-        "Get-ChildItem \"$dir\\VFS\\ProgramFilesX64\\Charles\" -Recurse | Move-Item -Destination \"$dir\"",
-        "Remove-Item \"$dir\\VFS*\" -Force -Recurse"
-    ],
     "shortcuts": [
         [
             "Charles.exe",

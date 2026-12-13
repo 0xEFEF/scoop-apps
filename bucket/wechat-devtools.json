@@ -21,12 +21,17 @@
     ],
     "checkver": {
         "url": "https://devtools.wxqcloud.qq.com.cn/WechatWebDev/nightly/versions/history_stable.json",
-        "regex": "\"version\"\\s*:\\s*\"([\\d.]+)\""
+        "script": [
+            "$latest = ($page | ConvertFrom-Json).history[0]",
+            "$release = Invoke-RestMethod (\"https://devtools.wxqcloud.qq.com.cn/WechatWebDev/nightly/versions/\" + $latest.log_file)",
+            "($release.downloads | Where-Object { $_.os -eq 'Windows' -and $_.arch -eq '64' } | Select-Object -First 1).url"
+        ],
+        "regex": "^https://devtools\\.wxqcloud\\.qq\\.com\\.cn/WechatWebDev/release/(?<folder>[\\w-]+)/wechat_devtools_(?<version>[\\d.]+)_win32_x64\\.exe$"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://devtools.wxqcloud.qq.com.cn/WechatWebDev/release/be1ec64cf6184b0fa64091919793f068/wechat_devtools_$version_win32_x64.exe#/dl.7z"
+                "url": "https://devtools.wxqcloud.qq.com.cn/WechatWebDev/release/$matchFolder/wechat_devtools_$version_win32_x64.exe#/dl.7z"
             }
         }
     }
