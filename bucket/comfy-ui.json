@@ -1,0 +1,41 @@
+{
+    "version": "0.48.0",
+    "description": "Node-based interface for generative AI workflows (NVIDIA portable build)",
+    "homepage": "https://www.comfy.org/",
+    "license": "GPL-3.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Comfy-Org/ComfyUI/releases/download/v0.48.0/ComfyUI_windows_portable_nvidia.7z",
+            "hash": "66356e4e1bf2271f1198c52c6b4260ed6efbc7b606c951aac53df21ab41d3d08"
+        }
+    },
+    "extract_dir": "ComfyUI_windows_portable",
+    "pre_install": [
+        "if (!(Test-Path -LiteralPath \"$dir\\run_nvidia_gpu.bat\")) { throw 'NVIDIA launcher missing from ComfyUI archive' }",
+        "Set-Content -LiteralPath \"$dir\\comfy-ui.cmd\" -Encoding Ascii -Value '@echo off', 'setlocal', 'pushd \"%~dp0\" || exit /b 1', 'call run_nvidia_gpu.bat', 'set \"rc=%errorlevel%\"', 'popd', 'exit /b %rc%'"
+    ],
+    "bin": "comfy-ui.cmd",
+    "shortcuts": [
+        [
+            "comfy-ui.cmd",
+            "ComfyUI"
+        ]
+    ],
+    "persist": [
+        "ComfyUI\\models",
+        "ComfyUI\\user",
+        "ComfyUI\\custom_nodes",
+        "ComfyUI\\input",
+        "ComfyUI\\output"
+    ],
+    "checkver": {
+        "github": "https://github.com/Comfy-Org/ComfyUI"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Comfy-Org/ComfyUI/releases/download/v$version/ComfyUI_windows_portable_nvidia.7z"
+            }
+        }
+    }
+}
